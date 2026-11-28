@@ -1,0 +1,19 @@
+# curriculum.alexkilla.dev — lives on the VPS at /opt/apps/curriculum/docker-compose.yml
+# Deployed by .github/workflows/deploy-curriculum.yml (pull + up -d).
+services:
+  curriculum:
+    image: ghcr.io/alexkilla/curriculum:${TAG:-latest}
+    container_name: curriculum
+    restart: unless-stopped
+    networks: [proxy]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.curriculum.rule=Host(`curriculum.alexkilla.dev`)
+      - traefik.http.routers.curriculum.entrypoints=websecure
+      # TLS + wildcard cert come from the websecure entrypoint defaults in Traefik.
+      - traefik.http.routers.curriculum.middlewares=secure-headers@file
+      - traefik.http.services.curriculum.loadbalancer.server.port=80
+
+networks:
+  proxy:
+    external: true

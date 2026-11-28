@@ -1,0 +1,32 @@
+# Shared middlewares, referenced from labels as <name>@file
+http:
+  middlewares:
+    secure-headers:
+      headers:
+        stsSeconds: 31536000
+        stsIncludeSubdomains: true
+        stsPreload: false
+        contentTypeNosniff: true
+        frameDeny: true
+        browserXssFilter: true
+        referrerPolicy: strict-origin-when-cross-origin
+
+    dashboard-auth:
+      basicAuth:
+        # Generate with: htpasswd -nB admin > secrets/dashboard.htpasswd
+        usersFile: /etc/traefik/secrets/dashboard.htpasswd
+        removeHeader: true
+
+    # Optional: add to the dashboard router to lock it to your IP(s)
+    admin-allowlist:
+      ipAllowList:
+        sourceRange:
+          - 127.0.0.1/32
+          # - <your.home.ip>/32
+
+# TLS defaults for every router
+tls:
+  options:
+    default:
+      minVersion: VersionTLS12
+      # sniStrict: true   # enable once the wildcard cert is issued (rejects unknown hostnames)
