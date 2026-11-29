@@ -72,4 +72,4 @@ jobs:
             && docker image prune -f"
 
       - name: Smoke test
-        run: curl -fsS --retry 5 --retry-delay 5 -o /dev/null https://curriculum.alexkilla.dev/
+        run: curl -fsS --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null https://curriculum.alexkilla.dev/
