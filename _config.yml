@@ -27,3 +27,15 @@ compress_html: # - http://jch.penibelst.de/
 port: 4000
 host: 0.0.0.0
 safe: false
+
+# Keep build/deploy tooling out of the published site
+exclude:
+  - Dockerfile
+  - docker-compose.yml
+  - docker_entrypoint.sh
+  - deploy
+  - README.md
+  - LICENSE.txt
+  - Gemfile
+  - Gemfile.lock
+  - vendor

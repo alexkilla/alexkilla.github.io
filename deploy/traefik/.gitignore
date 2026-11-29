@@ -1,0 +1,4 @@
+.env
+letsencrypt/
+secrets/*
+!secrets/.gitkeep
